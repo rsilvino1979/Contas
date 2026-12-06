@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,950;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Merriweather", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --color-natural-bg: #F9F8F4;
+  --color-natural-text: #3D3D3D;
+  --color-natural-title: #4A4A35;
+  --color-natural-sage: #5A5A40;
+  --color-natural-sage-hover: #4A4A33;
+  --color-natural-sage-light: #7A8F7A;
+  --color-natural-terracotta: #C1664A;
+  --color-natural-sidebar: #EBE9E0;
+  --color-natural-sidebar-border: #D9D7CE;
+  --color-natural-beige: #F2EFE8;
+  --color-natural-cream: #F5F4EF;
+}
+
+/* Base Body Style representing "Natural Tones" design instructions */
+body {
+  background-color: #F9F8F4;
+  color: #3D3D3D;
+  font-family: var(--font-sans);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom rounded corner patterns matching Design instructions */
+.card-natural {
+  background-color: #ffffff;
+  border-radius: 2rem;
+  border: 1px solid #EBE9E0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.panel-natural {
+  background-color: #F2EFE8;
+  border-radius: 2.5rem;
+  border: 1px solid #EBE9E0;
+}
+
+/* ==========================================
+   DYNAMIC DESIGN THEME OVERRIDES (LIGHT MODES)
+   ========================================== */
+
+/* 1. Nordic Sand & Sage */
+.theme-nordic-sand {
+  --color-bg-base: #FAF7F0;
+  --color-sidebar-bg: #EAE3D5;
+  --color-sidebar-border: #DDD6C5;
+  --color-border-main: #DDD6C5;
+  --color-accent-primary: #6B7F70;
+  --color-accent-dark: #3F5043;
+  --color-text-main: #3F423C;
+  --color-btn-glow: #6B7F70;
+  --font-sans-override: "Outfit", "Inter", sans-serif;
+  --font-serif-override: "Outfit", "Inter", sans-serif;
+}
+
+/* 2. Structured Neo-Bento */
+.theme-neo-bento {
+  --color-bg-base: #FCFCFB;
+  --color-sidebar-bg: #F1F3F5;
+  --color-sidebar-border: #E5E7EB;
+  --color-border-main: #E5E7EB;
+  --color-accent-primary: #6366F1;
+  --color-accent-dark: #1F2937;
+  --color-text-main: #1F2937;
+  --color-btn-glow: #6366F1;
+  --font-sans-override: "Space Grotesk", "Inter", sans-serif;
+  --font-serif-override: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* 3. Porcelain Linen & Warm Ochre */
+.theme-porcelain-linen {
+  --color-bg-base: #FAF8F5;
+  --color-sidebar-bg: #EAE5DE;
+  --color-sidebar-border: #DDD6CD;
+  --color-border-main: #DDD6CD;
+  --color-accent-primary: #D4AF37;
+  --color-accent-dark: #4A5C50;
+  --color-text-main: #2C2B29;
+  --color-btn-glow: #4A5C50;
+  --font-sans-override: "Inter", sans-serif;
+  --font-serif-override: "Playfair Display", "Merriweather", serif;
+}
+
+/* Active Theme Dynamic Rules mapping */
+.theme-nordic-sand, .theme-neo-bento, .theme-porcelain-linen {
+  background-color: var(--color-bg-base) !important;
+  color: var(--color-text-main) !important;
+  font-family: var(--font-sans-override) !important;
+}
+
+/* Overriding typography headers globally for Porcelain Linen (Serif look) */
+.theme-porcelain-linen h1, .theme-porcelain-linen h2 {
+  font-family: var(--font-serif-override) !important;
+}
+
+/* Base structural overrides */
+.theme-nordic-sand aside, .theme-neo-bento aside, .theme-porcelain-linen aside {
+  background-color: var(--color-sidebar-bg) !important;
+  border-color: var(--color-sidebar-border) !important;
+  color: var(--color-text-main) !important;
+}
+
+.theme-nordic-sand header, .theme-neo-bento header, .theme-porcelain-linen header {
+  background-color: var(--color-sidebar-bg) !important;
+  border-color: var(--color-sidebar-border) !important;
+  color: var(--color-text-main) !important;
+}
+
+/* Redefine hardcoded background and border helper classes in report views */
+.theme-nordic-sand .bg-\[\#F9F8F4\], .theme-neo-bento .bg-\[\#F9F8F4\], .theme-porcelain-linen .bg-\[\#F9F8F4\] {
+  background-color: var(--color-bg-base) !important;
+}
+.theme-nordic-sand .bg-\[\#F9F8F4\]\/30, .theme-neo-bento .bg-\[\#F9F8F4\]\/30, .theme-porcelain-linen .bg-\[\#F9F8F4\]\/30 {
+  background-color: rgba(0, 0, 0, 0.01) !important;
+}
+.theme-nordic-sand .bg-\[\#F9F8F4\]\/55, .theme-neo-bento .bg-\[\#F9F8F4\]\/55, .theme-porcelain-linen .bg-\[\#F9F8F4\]\/55 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+.theme-nordic-sand .bg-\[\#F2EFE8\], .theme-neo-bento .bg-\[\#F2EFE8\], .theme-porcelain-linen .bg-\[\#F2EFE8\] {
+  background-color: var(--color-sidebar-bg) !important;
+}
+.theme-nordic-sand .bg-\[\#F2EFE8\]\/70, .theme-neo-bento .bg-\[\#F2EFE8\]\/70, .theme-porcelain-linen .bg-\[\#F2EFE8\]\/70 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+.theme-nordic-sand .bg-\[\#EBE9E0\], .theme-neo-bento .bg-\[\#EBE9E0\], .theme-porcelain-linen .bg-\[\#EBE9E0\] {
+  background-color: var(--color-sidebar-bg) !important;
+}
+.theme-nordic-sand .bg-\[\#FAF8F3\]\/90, .theme-neo-bento .bg-\[\#FAF8F3\]\/90, .theme-porcelain-linen .bg-\[\#FAF8F3\]\/90 {
+  background-color: var(--color-bg-base) !important;
+}
+
+/* Card overrides */
+.theme-nordic-sand .card-natural, .theme-neo-bento .card-natural, .theme-porcelain-linen .card-natural {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .panel-natural, .theme-neo-bento .panel-natural, .theme-porcelain-linen .panel-natural {
+  background-color: var(--color-sidebar-bg) !important;
+  border-color: var(--color-border-main) !important;
+}
+
+/* Borders */
+.theme-nordic-sand .border-\[\#D9D7CE\], .theme-neo-bento .border-\[\#D9D7CE\], .theme-porcelain-linen .border-\[\#D9D7CE\] {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .border-\[\#D9D7CE\]\/60, .theme-neo-bento .border-\[\#D9D7CE\]\/60, .theme-porcelain-linen .border-\[\#D9D7CE\]\/60 {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .border-\[\#D9D7CE\]\/40, .theme-neo-bento .border-\[\#D9D7CE\]\/40, .theme-porcelain-linen .border-\[\#D9D7CE\]\/40 {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .border-\[\#EBE9E0\], .theme-neo-bento .border-\[\#EBE9E0\], .theme-porcelain-linen .border-\[\#EBE9E0\] {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .border-\[\#EBE9E0\]\/50, .theme-neo-bento .border-\[\#EBE9E0\]\/50, .theme-porcelain-linen .border-\[\#EBE9E0\]\/50 {
+  border-color: var(--color-border-main) !important;
+}
+.theme-nordic-sand .border-\[\#F5F4EF\], .theme-neo-bento .border-\[\#F5F4EF\], .theme-porcelain-linen .border-\[\#F5F4EF\] {
+  border-color: var(--color-sidebar-border) !important;
+}
+.theme-nordic-sand .border-b-\[\#F5F4EF\], .theme-neo-bento .border-b-\[\#F5F4EF\], .theme-porcelain-linen .border-b-\[\#F5F4EF\] {
+  border-color: var(--color-sidebar-border) !important;
+}
+
+/* Colors and custom Text elements */
+.theme-nordic-sand .text-\[\#5A5A40\], .theme-neo-bento .text-\[\#5A5A40\], .theme-porcelain-linen .text-\[\#5A5A40\] {
+  color: var(--color-accent-dark) !important;
+}
+.theme-nordic-sand .text-\[\#4A4A35\], .theme-neo-bento .text-\[\#4A4A35\], .theme-porcelain-linen .text-\[\#4A4A35\] {
+  color: var(--color-accent-dark) !important;
+}
+.theme-nordic-sand .bg-\[\#5A5A40\], .theme-neo-bento .bg-\[\#5A5A40\], .theme-porcelain-linen .bg-\[\#5A5A40\] {
+  background-color: var(--color-accent-dark) !important;
+  color: white !important;
+}
+.theme-nordic-sand .hover\:bg-\[\#4E4E37\]:hover, .theme-neo-bento .hover\:bg-\[\#4E4E37\]:hover, .theme-porcelain-linen .hover\:bg-\[\#4E4E37\]:hover {
+  background-color: var(--color-accent-primary) !important;
+}
+.theme-nordic-sand .bg-\[\#5A5A40\]\/10, .theme-neo-bento .bg-\[\#5A5A40\]\/10, .theme-porcelain-linen .bg-\[\#5A5A40\]\/10 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+.theme-nordic-sand .bg-\[\#FAF8F3\]\/90, .theme-neo-bento .bg-\[\#FAF8F3\]\/90, .theme-porcelain-linen .bg-\[\#FAF8F3\]\/90 {
+  background-color: var(--color-sidebar-bg) !important;
+}
+.theme-nordic-sand .text-\[\#7A786B\], .theme-neo-bento .text-\[\#7A786B\], .theme-porcelain-linen .text-\[\#7A786B\] {
+  color: var(--color-text-main) !important;
+  opacity: 0.8;
+}
+.theme-nordic-sand .text-\[\#8C8A7B\], .theme-neo-bento .text-\[\#8C8A7B\], .theme-porcelain-linen .text-\[\#8C8A7B\] {
+  color: var(--color-text-main) !important;
+  opacity: 0.7;
+}
+
+/* Ensure selected navigation tab highlight is flawless */
+.theme-nordic-sand .bg-\[\#5A5A40\], .theme-neo-bento .bg-\[\#5A5A40\], .theme-porcelain-linen .bg-\[\#5A5A40\] {
+  background-color: var(--color-accent-dark) !important;
+}
+
+/* Input boxes border focus rules */
+.theme-nordic-sand .focus\:border-\[\#5A5A40\]:focus, .theme-neo-bento .focus\:border-\[\#5A5A40\]:focus, .theme-porcelain-linen .focus\:border-\[\#5A5A40\]:focus {
+  border-color: var(--color-accent-primary) !important;
+}
+

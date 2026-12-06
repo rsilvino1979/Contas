@@ -1,0 +1,6 @@
+{
+  "name": "Personal Control Finance",
+  "description": "Aplicativo de gestão financeira compartilhada para casais (marido e esposa). Oferece controle anual de contas, rateio de custos, alertas de vencimento, simulador de cenários e sugestões de poupança inteligentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

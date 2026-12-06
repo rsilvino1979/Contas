@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "transaction": {
+      "title": "Transaction",
+      "description": "Lancamento de receita ou despesa financeira",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["receita", "despesa"] },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "assignee": { "type": "string" },
+        "status": { "type": "string", "enum": ["Planejado", "Realizado"] },
+        "month": { "type": "string" },
+        "recurring": { "type": "boolean" },
+        "recurrenceType": { "type": "string", "enum": ["semanal", "mensal", "anual"] },
+        "userId": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "year": { "type": "number" }
+      },
+      "required": ["id", "type", "description", "category", "amount", "dueDate", "assignee", "status", "month", "recurring", "userId", "year"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "Categoria de despesa ou receita",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["receita", "despesa"] },
+        "limit": { "type": "number" },
+        "color": { "type": "string" },
+        "userId": { "type": "string" },
+        "subcategories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" }
+            },
+            "required": ["id", "name"]
+          }
+        }
+      },
+      "required": ["id", "name", "type", "limit", "color", "userId"]
+    },
+    "goal": {
+      "title": "FinancialGoal",
+      "description": "Metas e desejos de investimento",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "target": { "type": "number" },
+        "current": { "type": "number" },
+        "category": { "type": "string" },
+        "deadline": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "title", "target", "current", "category", "deadline", "userId"]
+    },
+    "shopping_data": {
+      "title": "ShoppingData",
+      "description": "Dados da lista de compras e pre-listas sincronizados em nuvem",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "dataType": { "type": "string", "enum": ["active", "saved_prelists", "history", "catalog_categories"] },
+        "preListItems": { "type": "array" },
+        "preListName": { "type": "string" },
+        "preListDate": { "type": "string" },
+        "shoppingItems": { "type": "array" },
+        "shoppingListName": { "type": "string" },
+        "shoppingLocation": { "type": "string" },
+        "shoppingDate": { "type": "string" },
+        "shoppingBuyerName": { "type": "string" },
+        "showActiveItems": { "type": "boolean" },
+        "savedPreLists": { "type": "array" },
+        "historyList": { "type": "array" },
+        "standardCatalog": { "type": "array" },
+        "categories": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "dataType"]
+    },
+    "manual_user": {
+      "title": "ManualUser",
+      "description": "Usuarios e acessos cadastrados manualmente com permissoes discretas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "login": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "editor", "leitor"] }
+      },
+      "required": ["id", "name", "login", "password", "role"]
+    },
+    "user": {
+      "title": "User",
+      "description": "Perfil do usuario com dados de faturamento e limites de assinatura",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "status": { "type": "string", "enum": ["trial", "active", "suspended", "canceled"] },
+        "trialEndsAt": { "type": "string" },
+        "subscriptionExpiresAt": { "type": "string" },
+        "gatewayCustomerId": { "type": "string" },
+        "lastPaymentDate": { "type": "string" }
+      },
+      "required": ["status"]
+    }
+  },
+  "firestore": {
+    "transactions": {
+      "schema": "transaction",
+      "description": "Transacoes financeiras do casal"
+    },
+    "categories": {
+      "schema": "category",
+      "description": "Categorias de orcamentos e custos"
+    },
+    "goals": {
+      "schema": "goal",
+      "description": "Metas de poupanca conjuntas"
+    },
+    "shopping_data": {
+      "schema": "shopping_data",
+      "description": "Dados de listas de compras do usuario"
+    },
+    "manual_users": {
+      "schema": "manual_user",
+      "description": "Lista de credenciais de acesso manuais"
+    },
+    "users": {
+      "schema": "user",
+      "description": "Perfis de faturamento e controle de acesso dos usuarios"
+    }
+  }
+}

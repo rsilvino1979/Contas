@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    function isAuthorizedUser() {
+      return request.auth != null && (
+        request.auth.token.email.matches('(?i)^renato\\.silvino10@gmail\\.com$') ||
+        request.auth.token.email.matches('(?i)^tanantes@gmail\\.com$')
+      );
+    }
+
+    // 2. Category entities
+    match /categories/{categoryId} {
+      allow get, list, create, update, delete: if isAuthorizedUser();
+    }
+
+    // 3. Transaction entities
+    match /transactions/{transactionId} {
+      allow get, list, create, update, delete: if isAuthorizedUser();
+    }
+
+    // 4. Financial Goal entities
+    match /goals/{goalId} {
+      allow get, list, create, update, delete: if isAuthorizedUser();
+    }
+
+    // 5. Shopping items/lists under shopping_data
+    match /shopping_data/{docId} {
+      allow read, write: if isAuthorizedUser();
+    }
+
+    // 6. Manual user entities
+    match /manual_users/{docId} {
+      allow read, create, update, delete: if isAuthorizedUser();
+    }
+
+    // 7. User profiles and subscription logs
+    match /users/{userId} {
+      allow read, write: if isAuthorizedUser() && request.auth.uid == userId;
+      
+      match /transactions/{transactionId} {
+        allow read: if isAuthorizedUser() && request.auth.uid == userId;
+        allow write: if false; // Only server backend can write transaction receipts
+      }
+    }
+
+    // 8. Application settings & module visibility flags
+    match /app_settings/{docId} {
+      allow read, write: if isAuthorizedUser();
+    }
+  }
+}
