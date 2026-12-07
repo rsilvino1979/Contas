@@ -1,0 +1,16 @@
+# MF-010 a MF-012 — Dashboard, pendências e fechamento V1
+Status: candidatos; revisão conceitual DEC-014; benchmark externo e testes pendentes.
+
+## MF-010 Dashboard
+.01 consolidação individual/familiar; .02 saldo atual/projetado; .03 planejado/projetado/realizado simultâneos UX-021; .04 desvios com base explícita; .05 evolução histórica; .06 categorias; .07 recursos restritos e reservas como subconjunto, não ativos adicionais; .08 compromissos futuros; .09 drilldown contextual; .10 pendências; .11 filtros; .12 qualidade e atualidade dos dados. Mesma base de cálculo dos módulos de origem. Separar consumo/competência de caixa; não somar pagamento de fatura ao consumo. Não confundir saldo e resultado.
+
+## MF-011 Pendências
+.01 central unificada; .02 distinguir ação, risco e informação; .03 prioridade por impacto, urgência e confiança; .04 vencimentos; .05 confirmação de valores variáveis; .06 insuficiência por fonte elegível; .07 limites orçamentários; .08 dados desatualizados; .09 conciliação pendente; .10 ação contextual no módulo de origem; .11 deduplicação por evento/entidade; .12 resolução automática quando condição cessa; .13 adiar aviso sem extinguir obrigação; .14 preferências e frequência de avisos. Não exigir confirmação de recorrência fixa sem motivo. Não enviar notificações externas sem configuração. Risco não equivale a certeza.
+
+## MF-012 Fechamento
+.01 fechamento mensal opcional com revisão de consistência; .02 verificar saldos e conciliação; .03 listar pendências materiais; .04 preservar obrigações abertas e vencimentos originais; .05 snapshot versionado de indicadores e baseline; .06 tratamento de sobras de envelopes sem alterar saldo real; .07 continuidade de saldos por conta; .08 permitir fechamento com ressalvas explícitas; .09 correção histórica por reabertura controlada ou ajuste rastreável conforme natureza; .10 recalcular períodos dependentes e versionar snapshots afetados; .11 resumo de desvios e aprendizados; .12 não exigir fechamento para iniciar mês seguinte. Fechar não significa pagar, cancelar ou conciliar automaticamente. Não inventar saldo inicial de mês seguinte quando saldo anterior não conciliado; indicar estimativa.
+
+## Aceite candidato
+QA-010.01 mesmos filtros/base produzem totais iguais ao módulo origem. QA-010.02 reserva 2000 dentro de saldo 8450 não eleva saldo a 10450. QA-010.03 saldo desatualizado sinalizado. QA-010.04 compra cartão e pagamento não duplicam consumo. QA-011.01 reprocessar evento não duplica alerta. QA-011.02 pagamento confirmado resolve alerta de vencimento correspondente. QA-011.03 adiar aviso mantém compromisso. QA-011.04 VA inelegível não resolve insuficiência monetária. QA-011.05 recorrência fixa sem exceção não gera confirmação mensal obrigatória. QA-012.01 conta vencida aberta permanece com data original após fechamento. QA-012.02 saldo de conta transita sem virar receita. QA-012.03 sobra orçamentária não cria dinheiro. QA-012.04 correção histórica gera versão e recalcula dependências. QA-012.05 iniciar novo mês sem fechar anterior é permitido. QA-012.06 fechamento com ressalva não marca conciliação como concluída.
+
+UX-022: não repetir indicadores; preferir ações contextuais e informação progressiva. Sem implementação ou consumo de créditos. Próximos MF-013 compartilhamento, MF-014 importação/conciliação e MF-015 metas/reservas.
