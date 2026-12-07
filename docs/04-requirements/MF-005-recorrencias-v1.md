@@ -1,0 +1,13 @@
+# MF-005 — Recorrências e parcelamentos V1
+Status: candidato, revisão conceitual sob DEC-014; validação externa e testes pendentes.
+
+MF-005.01: série com ID estável, periodicidade e vigência; ocorrência com ID próprio e chave única por série/período. MF-005.02: valor fixo replica previsão, não pagamento. MF-005.03: valor variável mantém baseline e confirmação pontual; previsão futura só muda por regra explícita. MF-005.04: reajuste com vigência preserva compromissos constituídos e histórico. MF-005.05: parcelamento tem quantidade finita, valor e calendário conforme contrato; não presumir parcelas iguais ou desconto de antecipação. MF-005.06: alteração de vencimento pontual ou futura conforme contexto; dias inexistentes seguem condição contratual ou regra de planejamento explicitada. MF-005.07: pausa ou encerramento afeta previsões futuras, não extingue dívida existente. MF-005.08: confirmação não implica liquidação; pagamento integral padrão DEC-013. MF-005.09: regeneração idempotente, sem duplicar ocorrências. MF-005.10: correção histórica rastreável; fechamento exige procedimento de reabertura. MF-005.11: alertas por vencimento e confirmação pendente sem duplicação. MF-005.12: projeção atravessa anos e respeita término.
+
+## Aceite candidato
+QA-REC-001: energia prevista 500 confirmada 615 preserva baseline e meses futuros; liquidação padrão 615. QA-REC-002: aluguel reajustado a partir de julho não altera janeiro-junho. QA-REC-003: contrato de 10 parcelas não gera 11a; valores seguem contrato. QA-REC-004: regeneração repetida não duplica ocorrências. QA-REC-005: encerramento não apaga dívida constituída. QA-REC-006: vencimento em dia inexistente exige regra explícita, sem presumir condição do credor. QA-REC-007: série dezembro/janeiro mantém continuidade. QA-REC-008: antecipação não presume desconto nem extingue parcelas sem confirmação.
+
+## Revisão conceitual MF-001 a MF-004
+Separar confirmação, vencimento e liquidação em dimensões independentes; saldo reservado é subconjunto do saldo, não novo ativo; receita prevista não aumenta saldo real; natureza, periodicidade e elegibilidade de pagamento independentes. DEC-013 prevalece sobre exemplos anteriores. Revisão externa e testes não realizados.
+
+## Próxima frente
+MF-006 planejamento anual e MF-007 orçamento por envelopes: separar baseline, projeção, realizado, disponibilidade e limites; evitar dupla contagem de reservas e transferências. Nenhuma implementação autorizada.
