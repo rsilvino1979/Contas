@@ -1,0 +1,8 @@
+# AUD-026 — Orçamentos e metas
+Data-base 07/12/2026. Commit fonte e8dff59c3e20c32414a17967421cd02cf7b1751e, src/components/BudgetsAndGoals.tsx, linhas 1–180.
+
+Evidência: linhas 49–59 agrupam despesas por mês textual e categoria, sem filtro explícito de ano ou status neste bloco. Hipótese: mistura de períodos/status se o chamador não pré-filtrar; verificar chamador antes de confirmar impacto. Linhas 154–177 usam limite da categoria e percentual de consumo; limite zero produz percentual zero. Linhas 78–112 criam meta e enviam contribuição como diferença numérica, sem conta de origem neste contrato de interface (linhas 7–17). Persistência e validação a jusante não verificadas.
+
+TO-BE candidato: orçamento por período e categoria estável; comparar planejado/projetado/realizado na mesma tela; envelope com alocação efetiva separada da previsão; saldo restrito elegível; sobra com política explícita; reserva vinculada a recursos existentes. Limite zero distinguir ausência de limite de orçamento zero. Não duplicar consumo por pagamento de fatura.
+
+Aceite candidato: janeiro de anos distintos não mistura valores; previsão 100 e liquidação correspondente 100 não somam 200; orçamento zero com consumo 50 sinaliza excesso quando zero for limite explícito; VA não cobre aluguel; reserva 500 dentro de saldo 2000 mantém ativos em 2000; retirada não cria receita; alteração de limite futuro preserva baseline histórico. Testes não executados. Sem mudança de código.
