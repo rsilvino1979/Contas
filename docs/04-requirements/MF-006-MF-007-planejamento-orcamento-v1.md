@@ -1,0 +1,15 @@
+# MF-006 e MF-007 — Planejamento e orçamento V1
+Status: requisitos candidatos; revisão conceitual DEC-014, sem testes ou validação externa nesta rodada.
+
+## MF-006
+MF-006.01 planejamento mensal/anual; .02 exercícios; .03 individual/familiar; .04 planejado, realizado e projetado; .05 drilldown ano/mês/categoria/subcategoria/lançamento; .06 edição rápida de previsão; .07 baseline versionado; .08 meses deficitários; .09 projeção automática; .10 resultado distinto de disponibilidade; .11 filtros; .12 continuidade entre exercícios.
+Realizado na visão caixa = liquidações; projeção = liquidações + saldo esperado de compromissos e previsões não substituídas, sem duplicidade. Competência em visão separada. Desvio favorável positivo: receita comparada menos planejada; despesa planejada menos comparada. Desvio parcial não implica economia. Benefícios restritos separados do caixa livre; saldo inicial não é receita. Transferências internas excluídas do resultado. Filtros por fonte não atribuem fonte efetiva a previsões sem fonte definida.
+
+## MF-007
+MF-007.01 limite por mês/categoria; .02 envelopes virtuais sem criar ativos; .03 fontes livres/restritas e elegibilidade; .04 aporte em conta própria não é despesa; .05 consumo por lançamentos/importação ou estimativa por saldo reconciliável; .06 consumo sem categoria fica não classificado; .07 saldo de orçamento distinto de saldo de conta; .08 alerta de limite e insuficiência por fonte; .09 aporte adicional não aumenta limite automaticamente; .10 redistribuição preserva total e baseline; .11 calibração sugerida após 3–4 meses com dados suficientes, sem alteração automática; .12 fechamento e tratamento explícito de sobras; .13 integração ao planejamento sem somar limite e despesas; .14 conciliação de estimativas com lançamentos reais sem duplicidade; .15 estornos e correções rastreáveis.
+
+## Aceite candidato
+QA-006.01: previsão 500, confirmação 615, pagamento integral 615 gera projeção 615 e desvio -115, não 1230. QA-006.02: receita futura não altera saldo atual. QA-006.03: transferência própria não altera resultado. QA-006.04: filtros e totais reconciliam; mês parcial não indica economia definitiva. QA-006.05: alteração de previsão preserva baseline.
+QA-007.01: limite 3300, VA 1500, conta consumo 1800, gasto VA 1200 e monetário 1000; saldo orçamento 1100, VA 300, conta 800. QA-007.02: farmácia de 900 não pode usar VA inelegível, falta 100 na conta dedicada apesar de total 1100. QA-007.03: aporte 100 aumenta conta, não limite. QA-007.04: saldo inicial 1800, aporte 100, saldo final 800 implica saída líquida 1100; só inferir consumo se outras movimentações conhecidas e ajustadas. QA-007.05: importação substitui estimativa conciliada sem duplicar. QA-007.06: redistribuir 100 entre envelopes preserva limite total. QA-007.07: orçamento não gera obrigação ou despesa adicional no planejamento.
+
+DEC-001 preservada: não incluir lista de compras. Nenhuma implementação autorizada. Próximos módulos MF-008 cartões e MF-009 fluxo de caixa.
