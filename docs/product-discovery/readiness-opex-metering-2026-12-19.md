@@ -1,0 +1,10 @@
+# R2 — OPEX: referência horária verificável
+19/12/2026 01h18 BRT. Proposta PO, não substitui V1.8/AUD-078, DEC-001–017 ou GOV-PCF-012.
+
+Fonte consultada 19/12/2026: https://firebase.google.com/docs/firestore/enterprise/pricing?hl=en (coluna Standard, us-central1): storage e PITR US$0.00020/GiB-h cada, backup US$0.00004/GiB-h, restore US$0.20/GiB. Não é cotação regional brasileira. https://firebase.google.com/docs/firestore/pricing confirma média de armazenamento e franquia diária.
+
+Hipóteses: 720 horas, câmbio 5,50, quatro cópias equivalentes retidas, PITR integral, sem franquia. Fórmula armazenamento+PITR+backup = GiB * 720 * (0.00020+0.00020+4*0.00004)*5.50. Para 1/5/25 GiB: R$2,2176 / 11,088 / 55,44. Com operações anteriores estimadas R$0,77/7,72/77,22: subtotal R$2,99/18,81/132,66. Restauração eventual R$1,10/5,50/27,50. Substituir subtotal anterior, não somar. Não é OPEX total.
+
+P0 deve registrar edição/região, SKU e moeda, número de ambientes, leituras de documentos e índices, leituras adicionais de autorização, reconexões, escritas e exclusões por dia, GiB médio incluindo índices, retenção efetiva, tráfego, autenticação, hospedagem, domínio, monitoramento e tributos. Custos sem medição/cotação ficam desconhecidos; não zero. Antes de publicação, medir carga sintética e comparar com orçamento aprovado; não exigir homologação prévia à construção. Nenhuma alteração Firebase ou Lovable.
+
+Gate de recuperação conferido nesta rodada: https://github.com/rsilvino1979/Contas/blob/23ae4ac3947e68166e75625386bb3c6a92121a4a/docs/product-discovery/readiness-recovery-gate-2026-12-19.md (blob ea0a136cddc453ca74e7de74b591abaa8e0f0736). Busca Drive Conectta vazia; biblioteca recuperou identidade textual, não baseline ou consolidados. Não certificar regressão dos artefatos. Lista de compras excluída; alimentação e VA/VR preservados; faturas M1. Sem merge.
