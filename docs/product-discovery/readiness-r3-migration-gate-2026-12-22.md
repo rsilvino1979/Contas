@@ -1,0 +1,16 @@
+# QA-FINAL-013 — Gate de migração e reconciliação
+22/12/2026 04:23 BRT. Proposta PO complementar, não aprovação nem homologação.
+Precedência: AUD-REG-012 (blob b1d210d1ca2ded1810bd763b5b2ca3fe96bd3c50) e QA-FINAL-012 (blob 4ceb1a343a1372b6fa586d01fb6b419382039ad5), ambos relidos nesta rodada. DEC-001–017 e GOV-PCF-012 preservados; alimentação e VA/VR mantidos; lista de compras excluída; cartões M1; split futuro.
+## P5 — roteiro candidato
+1. Inventariar origem, contagens por entidade, vínculos familiares, competência, vencimento, pagamento, moeda e identificadores; registrar rejeições sem dados pessoais no Git.
+2. Ensaiar em ambiente isolado com dados sintéticos; congelar escrita na janela de corte ou usar snapshot consistente validado; exportação comum pode incluir alterações concorrentes.
+3. Importar com IDs estáveis e chave de idempotência; não sobrescrever produção; preservar autoria, responsável, pagador e histórico; não confiar em gatilhos para reconstruir agregados.
+4. Recalcular projeções e saldos; comparar contagens, totais em centavos por família/conta/mês, saldo VA/VR separado, órfãos e duplicidades. Divergência financeira inexplicada ou acesso cruzado bloqueia corte.
+5. Validar regras, IAM, índices e autenticação separadamente; liberar tráfego somente após aceite; manter origem protegida até prazo de retenção aprovado. Rollback: voltar roteamento à origem, reconciliar escritas posteriores ao corte antes de reabrir.
+## Testes propostos
+MIG-01 repetição do lote: zero duplicações; MIG-02 ID coincidente: rejeição ou resolução explícita antes de escrita; MIG-03 falha parcial: retomada sem perda; MIG-04 agregados reconstruídos sem depender de triggers; MIG-05 acesso revogado continua bloqueado; MIG-06 saldo inicial não vira receita; MIG-07 rollback com lançamentos pós-corte reconciliados; MIG-08 contagem e soma em centavos por família iguais à origem, ressalvadas rejeições aprovadas.
+## Custo incremental
+Fonte consultada 22/12/2026: https://firebase.google.com/docs/firestore/manage-data/export-import. Exportação gerenciada exige faturamento habilitado; uma leitura por documento exportado e uma gravação por documento importado; armazenamento de saída cobrado; alertas de orçamento podem chegar somente após conclusão. Importação pode sobrescrever IDs existentes e não dispara Cloud Functions; índices seguem destino.
+Modelo paramétrico por ensaio: N/100000 × (tarifa leitura + tarifa gravação) × câmbio + armazenamento + transferência aplicável. N, região, edição, tarifas efetivas e retenção ainda desconhecidos. Cenário ilustrativo de volume (não medição): 1000 documentos/família implica 10 mil, 100 mil e 1 milhão de leituras e igual número de gravações para 10, 100 e 1000 famílias. Não adicionar ao OPEX mensal sem frequência e verificação de dupla contagem; custo eventual separado.
+## Gates
+P0 autorizado: confirmar origem, região, edição, tarifas e viabilidade. P5: ensaio, reconciliação e rollback. Não exigir homologação antes de construir. G0 permanece dependente de aprovação expressa e recuperação ou aceitação explícita da lacuna AUD-078. Identidade aprovada intacta; três layouts antes da implementação visual. Nenhum código, Firebase, Lovable, merge ou crédito.
